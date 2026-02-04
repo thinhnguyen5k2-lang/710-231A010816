@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <a href="index.html">← Quay lại</a>
+        <h1>Đăng ký tài khoản</h1>
+        <form id="regForm" style="max-width:400px; margin:auto">
+            <input type="text" id="user" placeholder="Tên hiển thị" required>
+            <input type="email" id="email" placeholder="Địa chỉ Email" required>
+            <input type="password" id="pass" placeholder="Mật khẩu (8+ ký tự)" required>
+            <button type="submit">Xác nhận đăng ký</button>
+        </form>
+    </div>
+    <script>
+        document.getElementById('regForm').onsubmit = (e) => {
+            e.preventDefault();
+            const pass = document.getElementById('pass').value;
+            if (pass.length < 8) return alert("Mật khẩu phải từ 8 ký tự!");
+            
+            localStorage.setItem('userData', JSON.stringify({user: document.getElementById('user').value}));
+            alert("Đăng ký thành công! Dữ liệu đã lưu vào LocalStorage.");
+        };
+    </script>
+</body>
+</html>

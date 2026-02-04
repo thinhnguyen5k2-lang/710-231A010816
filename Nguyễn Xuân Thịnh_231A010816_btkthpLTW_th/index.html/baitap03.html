@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .warning { color: #ef4444 !important; animation: blink 0.8s infinite; }
+        @keyframes blink { 50% { opacity: 0.3; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html">← Quay lại</a>
+        <h1>Countdown Timer</h1>
+        <div id="timer">10:00</div>
+    </div>
+    <script>
+        let time = 600;
+        const display = document.getElementById('timer');
+        const count = setInterval(() => {
+            time--;
+            let m = Math.floor(time / 60);
+            let s = time % 60;
+            display.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+            if (time < 60) display.classList.add('warning');
+            if (time <= 0) { clearInterval(count); alert("Hết giờ!"); }
+        }, 1000);
+    </script>
+</body>
+</html>

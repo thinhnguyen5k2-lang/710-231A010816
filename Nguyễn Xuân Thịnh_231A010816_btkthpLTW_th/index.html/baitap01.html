@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <a href="index.html">← Quay lại</a>
+        <h1>Danh mục sản phẩm</h1>
+        <input type="text" id="searchInput" placeholder="Tìm kiếm nhanh tên sản phẩm...">
+        <div id="productList" class="product-grid" style="margin-top:30px"></div>
+    </div>
+
+    <script>
+        const products = ["iPhone 15 Pro", "Samsung S24 Ultra", "MacBook Air M3", "Sony WH-1000XM5", "Apple Watch Ultra", "iPad Pro M2"];
+        const input = document.getElementById('searchInput');
+        const list = document.getElementById('productList');
+
+        function render(items) {
+            list.innerHTML = items.length ? items.map(p => `<div class="product-card"><h3>${p}</h3></div>`).join('') : '<p>Không tìm thấy sản phẩm!</p>';
+        }
+
+        input.oninput = (e) => {
+            const query = e.target.value.toLowerCase();
+            render(products.filter(p => p.toLowerCase().includes(query)));
+        };
+        render(products);
+    </script>
+</body>
+</html>
